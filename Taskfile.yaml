@@ -1,0 +1,33 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Run gen
+    cmds:
+      - task: gen
+
+  lint:
+    desc: Run linters
+    cmds:
+      - go tool golangci-lint run --timeout=5m
+
+  test:
+    desc: Run tests
+    cmds:
+      - go test -v -race -timeout 5m ./...
+
+  wire:
+    desc: Gen wire
+    cmds:
+      - go tool wire ./...
+
+  mock:
+    desc: Gen mocks
+    cmds:
+      - go tool mockery
+
+  gen:
+    desc: Generates all code
+    cmds:
+      - task wire
+      - task mock
